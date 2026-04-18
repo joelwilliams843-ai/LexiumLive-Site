@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X, LogIn } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Logo from "@/components/site/Logo";
 
 const NAV = [
@@ -42,9 +42,15 @@ const Navbar = () => {
       }`}
       data-testid="site-navbar"
     >
-      <div className="ll-container flex items-center justify-between h-20 md:h-24 gap-4">
+      <div className="ll-container flex items-center justify-between h-24 md:h-28 gap-4">
         <Link to="/" className="flex items-center shrink-0" data-testid="nav-logo-link" aria-label="Lexium Live home">
-          <Logo height={48} />
+          <img
+            src="/lexium-logo.png"
+            alt="Lexium Live, Inc."
+            draggable={false}
+            data-testid="lexium-logo"
+            className="h-14 md:h-[72px] w-auto"
+          />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-8 xl:gap-10">
@@ -74,19 +80,7 @@ const Navbar = () => {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
-          <Link
-            to="/login"
-            className="inline-flex items-center gap-2 px-4 py-2 text-[12px] font-semibold tracking-[0.14em] uppercase text-[--ll-ink] hover:text-[--ll-navy] transition-colors border border-[--ll-line] rounded-sm whitespace-nowrap"
-            data-testid="nav-client-login"
-          >
-            <LogIn size={14} strokeWidth={1.8} />
-            Client Login
-          </Link>
-          <Link to="/contact" className="ll-btn ll-btn-primary" data-testid="nav-cta-book">
-            Book an Event
-          </Link>
-        </div>
+        <div className="hidden lg:flex items-center gap-3" />
 
         <button
           type="button"
@@ -124,16 +118,6 @@ const Navbar = () => {
               {item.label}
             </NavLink>
           ))}
-          <Link to="/login" className="py-4 text-xl font-semibold text-[--ll-ink] flex items-center gap-3" data-testid="mobile-client-login">
-            <LogIn size={18} /> Client Login
-          </Link>
-          <Link
-            to="/contact"
-            className="ll-btn ll-btn-primary ll-btn-lg mt-6 w-full"
-            data-testid="mobile-cta-book"
-          >
-            Book an Event
-          </Link>
         </div>
       </div>
     </header>

@@ -6,7 +6,7 @@ import { IMAGES, SERVICES } from "@/data/content";
 /* ---------------- HERO ---------------- */
 const Hero = () => {
   return (
-    <section className="relative w-full h-[100svh] min-h-[640px] overflow-hidden" data-testid="hero-section">
+    <section className="relative w-full min-h-[100svh] overflow-hidden flex items-end" data-testid="hero-section">
       <div className="absolute inset-0">
         <img
           src={IMAGES.heroCrowd}
@@ -18,32 +18,32 @@ const Hero = () => {
         <div className="ll-noise" />
       </div>
 
-      <div className="relative z-10 h-full ll-container flex flex-col justify-end pb-24 md:pb-32">
+      <div className="relative z-10 w-full ll-container pt-32 md:pt-40 pb-20 md:pb-28">
         <div className="max-w-4xl">
-          <div className="flex items-center gap-3 mb-8 ll-reveal is-visible">
+          <div className="flex items-center gap-3 mb-6 md:mb-8 ll-reveal is-visible">
             <span className="inline-block w-10 h-[1px] bg-white/70" />
             <span className="text-[11px] tracking-[0.3em] uppercase text-white/80 font-semibold">
               Lexium Live · Est. Legacy
             </span>
           </div>
           <h1
-            className="ll-display text-white text-[46px] sm:text-[60px] md:text-[84px] lg:text-[96px] leading-[0.98] font-[400]"
+            className="ll-display text-white text-[36px] sm:text-[52px] md:text-[76px] lg:text-[92px] leading-[1.02] md:leading-[0.98] font-[400]"
             data-testid="hero-headline"
           >
             Where Entertainment
             <span className="block italic text-white/90">&amp; Talent Meet</span>
             <span className="block">Appreciation.</span>
           </h1>
-          <p className="mt-8 max-w-xl text-white/80 text-[16px] md:text-[18px] leading-[1.6]">
+          <p className="mt-6 md:mt-8 max-w-xl text-white/80 text-[15px] md:text-[18px] leading-[1.6]">
             Premium live event production, talent buying, and event management — delivered
             with the discipline of a legacy promoter and the taste of a modern agency.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link to="/contact" className="ll-btn ll-btn-primary ll-btn-lg" data-testid="hero-cta-book">
-              Book an Event <ArrowUpRight size={18} strokeWidth={1.8} />
-            </Link>
+          <div className="mt-8 md:mt-10 flex flex-wrap items-center gap-4">
             <Link to="/services" className="ll-btn ll-btn-ghost ll-btn-lg" data-testid="hero-cta-services">
-              Explore Services
+              Explore Services <ArrowUpRight size={18} strokeWidth={1.8} />
+            </Link>
+            <Link to="/contact" className="ll-btn ll-btn-ghost ll-btn-lg" data-testid="hero-cta-contact">
+              Get in Touch
             </Link>
           </div>
         </div>

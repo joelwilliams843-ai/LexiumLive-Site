@@ -63,10 +63,10 @@ const Footer = () => {
               <li className="pt-2">
                 <Link
                   to="/login"
-                  data-testid="footer-link-client-login"
+                  data-testid="footer-link-operations-portal"
                   className="inline-flex items-center gap-2 text-[13px] tracking-[0.14em] uppercase font-semibold text-[--ll-navy] hover:gap-3 transition-all"
                 >
-                  Client Login <ArrowUpRight size={13} />
+                  Operations Portal <ArrowUpRight size={13} />
                 </Link>
               </li>
             </ul>

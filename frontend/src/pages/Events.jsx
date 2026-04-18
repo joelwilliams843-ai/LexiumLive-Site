@@ -118,7 +118,7 @@ const CTA = () => (
       </div>
       <div className="lg:col-span-4 flex lg:justify-end">
         <Link to="/contact" className="ll-btn ll-btn-primary ll-btn-lg" data-testid="events-cta-contact">
-          Book an Event <ArrowUpRight size={18} />
+          Get in Touch <ArrowUpRight size={18} />
         </Link>
       </div>
     </div>

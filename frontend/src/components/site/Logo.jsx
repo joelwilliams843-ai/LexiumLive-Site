@@ -1,72 +1,19 @@
 import React from "react";
 
 /**
- * Lexium Live Logo — SVG recreation faithful to the original brand mark.
- *
- * Original wordmark characteristics preserved exactly:
- *   • "LEXIUM LIVE" in heavy sans-serif, deep navy
- *   • "Inc." subscript to the right
- *   • Thin accent-blue underline rule below the wordmark
- *
- * Colors come strictly from the logo palette (no tint, no filter, no overlay).
- *
- * Usage:
- *   <Logo variant="dark" />  // for light backgrounds
- *   <Logo variant="light" /> // for dark sections
+ * Lexium Live Logo — uses the official client-provided PNG (transparent).
+ * DO NOT alter colors, apply filters, or place the logo in a colored box.
  */
-const Logo = ({ variant = "dark", className = "", showInc = true }) => {
-  const isLight = variant === "light";
-  const wordmarkColor = isLight ? "#FFFFFF" : "#12316E";
-  const incColor = isLight ? "rgba(255,255,255,0.95)" : "#0E1629";
-  const ruleColor = isLight ? "#9DB5E8" : "#2E5EAA";
-
+const Logo = ({ className = "", height = 44, alt = "Lexium Live, Inc." }) => {
   return (
-    <span
-      className={`inline-flex items-baseline select-none ${className}`}
-      aria-label="Lexium Live, Inc."
+    <img
+      src="/lexium-logo.png"
+      alt={alt}
+      draggable={false}
       data-testid="lexium-logo"
-    >
-      <span
-        className="ll-display-sans"
-        style={{
-          color: wordmarkColor,
-          fontSize: "1.35em",
-          lineHeight: 1,
-          letterSpacing: "-0.025em",
-          position: "relative",
-          display: "inline-block",
-          paddingBottom: "0.18em",
-        }}
-      >
-        LEXIUM&nbsp;LIVE
-        <span
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            left: 0,
-            right: "14%",
-            bottom: "0.02em",
-            height: "1.5px",
-            background: ruleColor,
-          }}
-        />
-      </span>
-      {showInc && (
-        <span
-          style={{
-            color: incColor,
-            fontFamily: "'Fraunces', Georgia, serif",
-            fontStyle: "italic",
-            fontWeight: 400,
-            fontSize: "0.7em",
-            marginLeft: "0.35em",
-            letterSpacing: "0.01em",
-          }}
-        >
-          Inc.
-        </span>
-      )}
-    </span>
+      className={className}
+      style={{ height, width: "auto", display: "block" }}
+    />
   );
 };
 

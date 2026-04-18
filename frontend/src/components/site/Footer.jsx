@@ -1,19 +1,18 @@
 import { Link } from "react-router-dom";
-import { Instagram, Facebook, Twitter, Linkedin, Mail, MapPin } from "lucide-react";
+import { Instagram, Facebook, Twitter, Linkedin, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import Logo from "@/components/site/Logo";
 
 const Footer = () => {
   const year = new Date().getFullYear();
   return (
-    <footer className="ll-dark relative overflow-hidden" data-testid="site-footer">
-      <div className="ll-noise" />
-      <div className="ll-container relative pt-24 pb-12">
+    <footer className="bg-[--ll-stone] border-t border-[--ll-line] relative" data-testid="site-footer">
+      <div className="ll-container pt-20 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-14 md:gap-10">
           <div className="md:col-span-5">
-            <Link to="/" aria-label="Lexium Live home" data-testid="footer-logo-link">
-              <Logo variant="light" className="text-[26px]" />
+            <Link to="/" aria-label="Lexium Live home" data-testid="footer-logo-link" className="inline-block">
+              <Logo height={64} />
             </Link>
-            <p className="mt-8 text-[15px] leading-[1.7] text-white/70 max-w-md">
+            <p className="mt-8 text-[15px] leading-[1.7] text-[--ll-ink-soft] max-w-md">
               A concert, festival, theatrical and live events promotion corporation —
               producing premier experiences across the United States and internationally
               for more than four decades.
@@ -32,9 +31,9 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   aria-label={label}
                   data-testid={`footer-social-${label.toLowerCase().split(" ")[0]}`}
-                  className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-white/20 text-white/80 transition-all duration-300 hover:border-white hover:text-white hover:-translate-y-0.5"
+                  className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-[--ll-line] text-[--ll-ink-soft] transition-all duration-300 hover:border-[--ll-navy] hover:text-[--ll-navy] hover:-translate-y-0.5"
                 >
-                  <Icon size={17} strokeWidth={1.6} />
+                  <Icon size={16} strokeWidth={1.7} />
                 </a>
               ))}
             </div>
@@ -47,6 +46,7 @@ const Footer = () => {
                 { to: "/", label: "Home" },
                 { to: "/about", label: "Who We Are" },
                 { to: "/services", label: "Services" },
+                { to: "/talent", label: "Talent" },
                 { to: "/events", label: "Events" },
                 { to: "/contact", label: "Contact" },
               ].map((l) => (
@@ -54,39 +54,48 @@ const Footer = () => {
                   <Link
                     to={l.to}
                     data-testid={`footer-link-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
-                    className="text-white/75 hover:text-white transition-colors text-[15px]"
+                    className="text-[--ll-ink-soft] hover:text-[--ll-navy] transition-colors text-[15px]"
                   >
                     {l.label}
                   </Link>
                 </li>
               ))}
+              <li className="pt-2">
+                <Link
+                  to="/login"
+                  data-testid="footer-link-client-login"
+                  className="inline-flex items-center gap-2 text-[13px] tracking-[0.14em] uppercase font-semibold text-[--ll-navy] hover:gap-3 transition-all"
+                >
+                  Client Login <ArrowUpRight size={13} />
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div className="md:col-span-4">
             <div className="ll-eyebrow">Contact</div>
             <ul className="mt-5 space-y-4 text-[15px]">
-              <li className="flex items-start gap-3 text-white/80">
-                <MapPin size={17} className="mt-1 text-white/60" strokeWidth={1.6} />
+              <li className="flex items-start gap-3 text-[--ll-ink-soft]">
+                <MapPin size={17} className="mt-1 text-[--ll-navy]" strokeWidth={1.6} />
                 <span>Metropolitan Atlanta, Georgia — United States</span>
               </li>
               <li className="flex items-start gap-3">
-                <Mail size={17} className="mt-1 text-white/60" strokeWidth={1.6} />
+                <Mail size={17} className="mt-1 text-[--ll-navy]" strokeWidth={1.6} />
                 <div className="flex flex-col gap-1">
-                  <a href="mailto:info@lexiumlive.com" className="text-white hover:underline">info@lexiumlive.com</a>
-                  <a href="mailto:sponsorships@lexiumlive.com" className="text-white/70 hover:text-white">sponsorships@lexiumlive.com</a>
-                  <a href="mailto:careers@lexiumlive.com" className="text-white/70 hover:text-white">careers@lexiumlive.com</a>
+                  <a href="mailto:info@lexiumlive.com" className="text-[--ll-ink] hover:text-[--ll-navy] font-medium">info@lexiumlive.com</a>
+                  <a href="mailto:sponsorships@lexiumlive.com" className="text-[--ll-ink-soft] hover:text-[--ll-navy]">sponsorships@lexiumlive.com</a>
+                  <a href="mailto:careers@lexiumlive.com" className="text-[--ll-ink-soft] hover:text-[--ll-navy]">careers@lexiumlive.com</a>
                 </div>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <p className="text-[13px] text-white/50">
+        <div className="mt-16 pt-8 border-t border-[--ll-line] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <p className="text-[13px] text-[--ll-ink-muted]">
             © {year} Lexium Live, Inc. All rights reserved.
           </p>
-          <p className="text-[12px] tracking-[0.22em] uppercase text-white/40">
+          <p className="text-[12px] tracking-[0.22em] uppercase text-[--ll-ink-muted] font-semibold">
             Concerts · Festivals · Theatrical · Live Events
           </p>
         </div>

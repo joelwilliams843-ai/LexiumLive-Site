@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import useReveal from "@/hooks/useReveal";
 import { IMAGES, SERVICES } from "@/data/content";
-import Logo from "@/components/site/Logo";
 
 /* ---------------- HERO ---------------- */
 const Hero = () => {
@@ -269,7 +268,7 @@ const ContactCTA = () => {
           </div>
         </div>
         <div className="mt-16 pt-10 border-t border-white/10 flex flex-wrap gap-10 items-center justify-between">
-          <Logo variant="light" className="text-[22px]" />
+          <div className="ll-display text-white text-[28px] tracking-tight italic">Lexium Live, Inc.</div>
           <div className="flex items-center gap-8 text-[13px] tracking-[0.22em] uppercase text-white/55 font-semibold">
             <span>Concerts</span>
             <span className="w-1 h-1 rounded-full bg-white/30" />

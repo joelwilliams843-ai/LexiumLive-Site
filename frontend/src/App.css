@@ -1,0 +1,4 @@
+/* App-level overrides live in index.css via CSS variables + Tailwind. */
+.App {
+  font-feature-settings: "ss01" on, "cv11" on;
+}

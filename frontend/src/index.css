@@ -1,0 +1,342 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------------------------------
+   LEXIUM LIVE — Design Tokens
+   Palette derived directly from the Lexium Live logo (navy + accent blue)
+   No off-brand colors. Backgrounds support the logo, never compete with it.
+-------------------------------------------------------------------------- */
+:root {
+  /* Brand (from logo) */
+  --ll-navy: #12316E;         /* Primary: deep logo navy */
+  --ll-navy-900: #0B2152;     /* Depth / dark sections */
+  --ll-navy-700: #1A3C7A;     /* Solid navy elements */
+  --ll-blue: #2E5EAA;         /* Accent blue (logo underline) */
+  --ll-blue-soft: #6E8ECF;    /* Quiet accent */
+
+  /* Neutrals */
+  --ll-bg: #FAFAF8;           /* Warm off-white base */
+  --ll-paper: #FFFFFF;        /* Pure white for cards */
+  --ll-stone: #F2F1EC;        /* Soft grey for alt sections */
+  --ll-line: #E6E4DD;         /* Hairline dividers */
+  --ll-ink: #0E1629;          /* Primary text (near-black with navy tint) */
+  --ll-ink-soft: #4A5264;     /* Secondary text */
+  --ll-ink-muted: #7A8194;    /* Tertiary / captions */
+
+  /* Semantic */
+  --ll-focus: #2E5EAA;
+
+  /* Radius / shadow */
+  --ll-radius: 2px;
+  --ll-radius-lg: 4px;
+  --ll-shadow-sm: 0 1px 2px rgba(14,22,41,0.04), 0 1px 1px rgba(14,22,41,0.03);
+  --ll-shadow-md: 0 6px 24px -8px rgba(14,22,41,0.10), 0 2px 6px rgba(14,22,41,0.04);
+  --ll-shadow-lg: 0 28px 60px -20px rgba(14,22,41,0.22);
+
+  /* shadcn tokens (mapped to brand) */
+  --background: 48 15% 97%;
+  --foreground: 222 50% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 50% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 50% 11%;
+  --primary: 219 71% 25%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 48 20% 94%;
+  --secondary-foreground: 222 50% 11%;
+  --muted: 48 20% 94%;
+  --muted-foreground: 222 13% 43%;
+  --accent: 219 71% 25%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 40 16% 88%;
+  --input: 40 16% 88%;
+  --ring: 219 52% 42%;
+  --radius: 0.25rem;
+}
+
+/* ---- Base typography ---- */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--ll-bg);
+  color: var(--ll-ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "ss01" on, "cv11" on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ll-navy);
+  color: #fff;
+}
+
+/* Display typography — editorial, not template-y */
+.ll-display {
+  font-family: "Fraunces", "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50, "WONK" 0, "opsz" 144;
+}
+.ll-display-sans {
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.ll-eyebrow {
+  font-family: "Inter", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ll-navy);
+}
+
+/* Container */
+.ll-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+@media (min-width: 768px) {
+  .ll-container { padding-left: 40px; padding-right: 40px; }
+}
+@media (min-width: 1280px) {
+  .ll-container { padding-left: 56px; padding-right: 56px; }
+}
+
+/* Section spacing — generous, premium rhythm */
+.ll-section { padding-top: 96px; padding-bottom: 96px; }
+@media (min-width: 768px) {
+  .ll-section { padding-top: 128px; padding-bottom: 128px; }
+}
+
+/* Buttons */
+.ll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  border-radius: var(--ll-radius);
+  transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+              background-color 200ms ease,
+              color 200ms ease,
+              box-shadow 200ms ease,
+              border-color 200ms ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ll-btn-primary {
+  background: var(--ll-navy);
+  color: #fff;
+}
+.ll-btn-primary:hover {
+  background: var(--ll-navy-900);
+  transform: translateY(-1px);
+  box-shadow: var(--ll-shadow-md);
+}
+.ll-btn-outline {
+  background: transparent;
+  color: var(--ll-ink);
+  border-color: var(--ll-ink);
+}
+.ll-btn-outline:hover {
+  background: var(--ll-ink);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.ll-btn-ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255,255,255,0.5);
+}
+.ll-btn-ghost:hover {
+  background: #fff;
+  color: var(--ll-navy);
+  border-color: #fff;
+}
+.ll-btn-lg { padding: 16px 30px; font-size: 15px; }
+
+/* Link underline animation */
+.ll-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ll-navy);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.ll-link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -4px;
+  height: 1px;
+  width: 100%;
+  background: var(--ll-navy);
+  transform-origin: right;
+  transform: scaleX(1);
+  transition: transform 400ms cubic-bezier(0.77,0,0.175,1);
+}
+.ll-link:hover::after {
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: llLinkUnderline 700ms cubic-bezier(0.77,0,0.175,1) forwards;
+}
+@keyframes llLinkUnderline {
+  0% { transform-origin: right; transform: scaleX(1); }
+  40%, 60% { transform: scaleX(0); }
+  100% { transform-origin: left; transform: scaleX(1); }
+}
+
+/* Hairline */
+.ll-hairline { height: 1px; background: var(--ll-line); width: 100%; }
+
+/* Fade-in on scroll */
+.ll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 900ms cubic-bezier(0.2,0.8,0.2,1),
+              transform 900ms cubic-bezier(0.2,0.8,0.2,1);
+}
+.ll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Marquee for trust strip */
+@keyframes llMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ll-marquee-track {
+  display: flex;
+  gap: 64px;
+  width: max-content;
+  animation: llMarquee 40s linear infinite;
+}
+
+/* Hero Ken Burns */
+@keyframes llKenburns {
+  0% { transform: scale(1.05); }
+  100% { transform: scale(1.14); }
+}
+.ll-kenburns {
+  animation: llKenburns 20s ease-out forwards;
+}
+
+/* Service card hover */
+.ll-service-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--ll-paper);
+  border: 1px solid var(--ll-line);
+  border-radius: var(--ll-radius-lg);
+  transition: transform 500ms cubic-bezier(0.2,0.8,0.2,1),
+              box-shadow 500ms cubic-bezier(0.2,0.8,0.2,1),
+              border-color 300ms ease;
+}
+.ll-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ll-shadow-lg);
+  border-color: transparent;
+}
+.ll-service-card .ll-service-media {
+  transition: transform 1000ms cubic-bezier(0.2,0.8,0.2,1);
+}
+.ll-service-card:hover .ll-service-media {
+  transform: scale(1.06);
+}
+.ll-service-card .ll-service-arrow {
+  transition: transform 400ms cubic-bezier(0.2,0.8,0.2,1);
+}
+.ll-service-card:hover .ll-service-arrow {
+  transform: translateX(6px);
+}
+
+/* Inputs */
+.ll-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ll-line);
+  padding: 18px 4px 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  color: var(--ll-ink);
+  transition: border-color 300ms ease;
+  outline: none;
+}
+.ll-input:focus {
+  border-bottom-color: var(--ll-navy);
+}
+.ll-input::placeholder { color: var(--ll-ink-muted); }
+.ll-label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ll-ink-muted);
+  font-weight: 600;
+}
+
+/* Dark section override */
+.ll-dark {
+  background: var(--ll-navy-900);
+  color: #EDEFF5;
+}
+.ll-dark .ll-eyebrow { color: #8FA6D6; }
+.ll-dark .ll-input {
+  color: #fff;
+  border-bottom-color: rgba(255,255,255,0.2);
+}
+.ll-dark .ll-input:focus { border-bottom-color: #fff; }
+.ll-dark .ll-input::placeholder { color: rgba(255,255,255,0.4); }
+.ll-dark .ll-label { color: rgba(255,255,255,0.55); }
+
+/* Utility overlays */
+.ll-gradient-bottom {
+  background: linear-gradient(180deg, rgba(11,33,82,0) 0%, rgba(11,33,82,0.35) 55%, rgba(11,33,82,0.85) 100%);
+}
+.ll-gradient-overlay {
+  background: linear-gradient(135deg, rgba(11,33,82,0.55) 0%, rgba(14,22,41,0.85) 100%);
+}
+.ll-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Safe focus */
+*:focus-visible {
+  outline: 2px solid var(--ll-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Mobile menu body lock */
+body.ll-menu-open { overflow: hidden; }
+
+/* Hide emergent badge on final sites if client requests later.
+   Kept intact by default. */
